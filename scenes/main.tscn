@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://d4ko445mnfggj"]
+
+[ext_resource type="Script" uid="uid://bc1rntsmvgc7b" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://dv1ajkdphce8d" path="res://scenes/player.tscn" id="1_o5qli"]
+
+[sub_resource type="Curve2D" id="Curve2D_sugp2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="Main" type="Node2D" unique_id=2102718944]
+script = ExtResource("1_0wfyh")
+
+[node name="Player" parent="." unique_id=1213296123 instance=ExtResource("1_o5qli")]
+
+[node name="EnemyTimer" type="Timer" parent="." unique_id=285363248]
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=719570569]
+
+[node name="Path2D" type="Path2D" parent="." unique_id=566996076]
+curve = SubResource("Curve2D_sugp2")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=1457941960]
+
+[node name="EnemySpecialTimer" type="Timer" parent="." unique_id=1575866159]
+wait_time = 5.0
+
+[node name="BonusTimer" type="Timer" parent="." unique_id=1340082476]
+wait_time = 7.0
+
+[node name="BombTimer" type="Timer" parent="." unique_id=2084576552]
+wait_time = 6.0
+
+[connection signal="hit" from="Player" to="." method="_on_player_hit"]
+[connection signal="timeout" from="EnemyTimer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="EnemySpecialTimer" to="." method="_on_enemy_special_timer_timeout"]
+[connection signal="timeout" from="BonusTimer" to="." method="_on_bonus_timer_timeout"]
+[connection signal="timeout" from="BombTimer" to="." method="_on_bomb_timer_timeout"]

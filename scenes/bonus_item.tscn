@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://4bvw18r2vmcv"]
+
+[ext_resource type="Script" uid="uid://c42iygf75s48k" path="res://scripts/bonus_item.gd" id="1_atbnu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hmv7t"]
+size = Vector2(40, 40)
+
+[node name="BonusItem" type="Area2D" unique_id=1046066603]
+script = ExtResource("1_atbnu")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=1074693084]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(0.9764706, 0.84313726, 0.10980392, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=628167083]
+shape = SubResource("RectangleShape2D_hmv7t")
